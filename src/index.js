@@ -118,10 +118,10 @@ function LinkedList() {
     }
     let newNode = new Node(value);
 
-    if ((targetIndex == 0) || (!this.head)) {
+    if (targetIndex == 0 || !this.head) {
       newNode.nextNode = this.head;
       this.head = newNode;
-      console.log("Herro")
+      console.log('Herro');
       return;
     }
 
@@ -137,6 +137,29 @@ function LinkedList() {
     newNode.nextNode = current;
   };
 
+  const removeAt = (targetIndex) => {
+    if (!this.head) return;
+
+    if (targetIndex < 0 || targetIndex >= size()) {
+      console.log('Target Index outside bounds');
+      return;
+    }
+    if (targetIndex === 0) {
+      this.head = this.head.nextNode;
+      return;
+    }
+
+    let current = this.head;
+    let index = 0;
+
+    while (index < targetIndex - 1) {
+      current = current.nextNode;
+      index++;
+    }
+
+    current.nextNode = current.nextNode.nextNode;
+  };
+
   return {
     append,
     prepend,
@@ -148,7 +171,8 @@ function LinkedList() {
     contains,
     findIndex,
     toString,
-    insertAt
+    insertAt,
+    removeAt
   };
 }
 
@@ -215,4 +239,6 @@ list.insertAt('Fifth', 5);
 
 console.log('Full List: ' + list.toString());
 
+list.removeAt(5);
 
+console.log('Full List: ' + list.toString());
